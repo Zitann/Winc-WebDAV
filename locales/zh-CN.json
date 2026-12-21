@@ -1,0 +1,11 @@
+{
+  "plugin.name": "WebDAV 同步",
+  "plugin.description": "将 Winc 设置和已安装插件备份到 WebDAV，并从可信快照恢复。",
+  "setting.url": "WebDAV 文件夹地址",
+  "setting.url.description": "填写已存在的 HTTPS WebDAV 父目录；上传时会在其下创建 Winc 文件夹。",
+  "setting.username": "WebDAV 用户名",
+  "setting.password": "WebDAV 密码",
+  "setting.syncSettings": "同步设置",
+  "setting.syncPlugins": "同步插件",
+  "command.sync": "立即同步"
+}

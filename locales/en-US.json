@@ -1,0 +1,11 @@
+{
+  "plugin.name": "WebDAV Sync",
+  "plugin.description": "Back up Winc settings and installed plugins to WebDAV, and restore trusted snapshots.",
+  "setting.url": "WebDAV folder URL",
+  "setting.url.description": "Use an existing HTTPS WebDAV parent folder. Upload creates a Winc subfolder in it.",
+  "setting.username": "WebDAV username",
+  "setting.password": "WebDAV password",
+  "setting.syncSettings": "Sync settings",
+  "setting.syncPlugins": "Sync plugins",
+  "command.sync": "Sync Now"
+}
