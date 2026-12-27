@@ -13,13 +13,14 @@
   "command.useRemote.confirm": "Overwrite the selected local data with the remote snapshot? A backup is created first; restart Winc afterwards to apply.",
   "command.keepLocal": "Keep local (upload on next sync)",
   "dialog.resolve.title": "Resolve Sync Conflict",
-  "dialog.resolve.description": "Choose which scope to resolve. Keep local, then click Sync Now to upload. Use remote overwrites local (with a backup); restart Winc to apply.",
-  "dialog.resolve.syncTitle": "Sync now",
+  "dialog.resolve.description": "Pick a scope, then keep local or use remote.",
+  "dialog.resolve.syncTitle": "Sync again",
   "dialog.resolve.syncLabel": "Sync Now",
-  "dialog.resolve.syncDescription": "Close this dialog and run sync immediately.",
+  "dialog.resolve.syncDescription": "Re-check and sync after resolving a conflict.",
   "dialog.resolve.keepLocal": "Keep Local",
   "dialog.resolve.useRemote": "Use Remote",
   "input.resolveScope": "Conflict scope",
   "input.resolveScope.settings": "Settings",
-  "input.resolveScope.plugins": "Plugins"
+  "input.resolveScope.plugins": "Plugins",
+  "input.resolveScope.description": "Settings and plugins conflicts are resolved separately."
 }

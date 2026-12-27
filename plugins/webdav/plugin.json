@@ -183,7 +183,8 @@
         ],
         "remember": false,
         "title": "%input.resolveScope%",
-        "type": "choice"
+        "type": "choice",
+        "description": "%input.resolveScope.description%"
       }
     ],
     "keybindings": [

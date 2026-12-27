@@ -13,13 +13,14 @@
   "command.useRemote.confirm": "确定用远端快照覆盖本地对应内容吗？覆盖前会自动备份，完成后需重启 Winc 生效。",
   "command.keepLocal": "保留本地（下次同步上传）",
   "dialog.resolve.title": "处理同步冲突",
-  "dialog.resolve.description": "选择要处理的数据范围。保留本地后需再点「立即同步」上传；采用远端会直接覆盖本地并自动备份，重启 Winc 后生效。",
-  "dialog.resolve.syncTitle": "重新同步",
+  "dialog.resolve.description": "先选冲突范围，再点「保留本地」或「采用远端」。",
+  "dialog.resolve.syncTitle": "再次同步",
   "dialog.resolve.syncLabel": "立即同步",
-  "dialog.resolve.syncDescription": "关闭弹窗并立即执行一次同步。",
+  "dialog.resolve.syncDescription": "处理完冲突后点击此处，重新检查并同步。",
   "dialog.resolve.keepLocal": "保留本地",
   "dialog.resolve.useRemote": "采用远端",
   "input.resolveScope": "冲突范围",
   "input.resolveScope.settings": "设置",
-  "input.resolveScope.plugins": "插件"
+  "input.resolveScope.plugins": "插件",
+  "input.resolveScope.description": "设置和插件的冲突相互独立，可分开处理。"
 }

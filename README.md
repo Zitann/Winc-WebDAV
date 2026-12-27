@@ -10,13 +10,15 @@ Sync Winc settings and installed plugins between Windows, macOS, and Linux using
 
 ## Screenshots
 
+Declarative plugin in Winc (click **Sync Now** for one-click sync; open **Resolve Sync Conflict** from the command palette when conflicts are reported):
+
 | | |
 | --- | --- |
-| **Sync Now in the command palette** | **Synced with no conflicts** |
-| ![Sync Now in the command palette](docs/screenshots/01-command-palette-restored.png) | ![Synced with no conflicts](docs/screenshots/02-sync-no-conflict-toast.png) |
-| **Keep local version** | **Use remote snapshot directly (with backup, restart Winc to apply)** |
-| ![Keep local version](docs/screenshots/04-conflict-keep-local.png) | ![Use remote snapshot](docs/screenshots/05-conflict-restore-remote.png) |
+| **One-click sync with no conflicts** | **Conflict notice with clear next step** |
+| ![One-click sync with no conflicts](docs/screenshots/01-decl-synced-toast.png) | ![Conflict notice](docs/screenshots/02-decl-conflict-notice.png) |
+| **Resolve Sync Conflict dialog** | **Keep Local, then sync to upload** |
+| ![Resolve Sync Conflict dialog](docs/screenshots/03-decl-conflict-dialog.png) | ![Keep Local then upload](docs/screenshots/04-decl-keep-local-result.png) |
+| **Use Remote directly (with backup and restart prompt)** | **Finding Resolve Sync Conflict in the command palette** |
+| ![Use Remote with backup](docs/screenshots/05-decl-use-remote-result.png) | ![Find Resolve Sync Conflict in command palette](docs/screenshots/06-decl-resolve-command-palette.png) |
 
-The `code-plugin` branch contains an experimental code-plugin build that opens a conflict picker automatically on sync:
-
-![Automatic conflict picker](docs/screenshots/03-conflict-auto-popup.png)
+For an experimental code-plugin build that opens an automatic picker on conflict, see the [`code-plugin`](https://github.com/Zitann/Winc-WebDAV/tree/code-plugin) branch (not listed on Winc Registry).

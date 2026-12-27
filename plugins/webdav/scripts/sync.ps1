@@ -363,12 +363,18 @@ try {
 
     if ($Action -in 'Restore', 'KeepLocal') {
         $pendingPath = Get-PendingPath $Scope
-        if (-not (Test-Path -LiteralPath $pendingPath)) { throw "当前没有待处理的$(Get-Label $Scope)冲突。" }
+        if (-not (Test-Path -LiteralPath $pendingPath)) {
+            Write-Output "$(Get-Label $Scope)：当前没有待处理的冲突，可直接点击「立即同步」。"
+            exit 0
+        }
         $pending = Read-Object (Assert-Plain $pendingPath).FullName
         $localZip = Join-Path $work 'local.zip'
         New-Snapshot $localZip $Scope
         $local = Get-SnapshotHash $localZip (Join-Path $work 'local') $Scope
-        if ($local -cne $pending.expected) { throw '本地数据已变化，请重新点击「立即同步」后再处理。' }
+        if ($local -cne $pending.expected) {
+            Write-Output "$(Get-Label $Scope)：本地数据已再次变化，请重新点击「立即同步」后再处理冲突。"
+            exit 0
+        }
         $remote = [string]$pending.remote
         if ($Action -eq 'Restore') {
             $backup = Restore-Snapshot $pending.remoteZip (Join-Path $work 'restore') $Scope

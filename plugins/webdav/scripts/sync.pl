@@ -215,12 +215,12 @@ die "Invalid scope\n" unless $scope eq 'settings' || $scope eq 'plugins';
 
 if ($action eq 'restore' || $action eq 'keep') {
  my $pp = pending_path($scope);
- die "当前没有待处理的".label($scope)."冲突。\n" unless -f $pp;
+ if (!-f $pp) { print label($scope)."：当前没有待处理的冲突，可直接点击「立即同步」。\n"; exit 0; }
  my $pending = read_json($pp);
  my $work = tempdir(DIR=>$root,CLEANUP=>1);
  make_snapshot("$work/local.zip",$scope);
  my ($local) = inspect_snapshot("$work/local.zip",$scope,"$work/local");
- die "本地数据已变化，请重新点击「立即同步」后再处理。\n" unless $local eq $pending->{expected};
+ if ($local ne $pending->{expected}) { print label($scope)."：本地数据已再次变化，请重新点击「立即同步」后再处理冲突。\n"; exit 0; }
  my $remote = $pending->{remote};
  if ($action eq 'restore') {
   my ($meta,$ids);
