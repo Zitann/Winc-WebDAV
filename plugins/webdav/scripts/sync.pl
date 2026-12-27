@@ -293,5 +293,5 @@ for my $scope (@scopes) {
  };
  push @lines, "$l：同步失败——$@" if $@;
 }
-push @lines, '请点击状态栏「立即同步」按钮选择处理方式。' if $needs_resolve;
+push @lines, '请运行「处理同步冲突」选择保留本地或采用远端。' if $needs_resolve;
 print join("\n",@lines)."\n";

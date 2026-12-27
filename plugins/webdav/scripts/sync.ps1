@@ -447,7 +447,7 @@ try {
             $lines.Add("$label：同步失败——$($_.Exception.Message)")
         }
     }
-    if ($needsResolve) { $lines.Add('请点击状态栏「立即同步」按钮选择处理方式。') }
+    if ($needsResolve) { $lines.Add('请运行「处理同步冲突」选择保留本地或采用远端。') }
     Write-Output ($lines -join "`n")
 } catch {
     [Console]::Error.WriteLine($_.Exception.Message)

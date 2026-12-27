@@ -1,6 +1,6 @@
 {
   "plugin.name": "WebDAV Sync",
-  "plugin.description": "Back up Winc settings and installed plugins to WebDAV using built-in system tools, with an automatic conflict picker.",
+  "plugin.description": "Back up Winc settings and installed plugins to WebDAV using built-in system tools, with a dialog to resolve sync conflicts.",
   "requires.curl": "The sync script uses the system's curl to reach WebDAV (built into Windows 10 1803+, macOS and Linux).",
   "setting.url": "WebDAV folder URL",
   "setting.url.description": "Use an existing HTTPS WebDAV parent folder. Upload creates a Winc subfolder in it.",
@@ -8,5 +8,18 @@
   "setting.password": "WebDAV password",
   "setting.syncSettings": "Sync settings",
   "setting.syncPlugins": "Sync plugins",
-  "command.sync": "Sync Now"
+  "command.sync": "Sync Now",
+  "command.useRemote": "Use remote (restart Winc)",
+  "command.useRemote.confirm": "Overwrite the selected local data with the remote snapshot? A backup is created first; restart Winc afterwards to apply.",
+  "command.keepLocal": "Keep local (upload on next sync)",
+  "dialog.resolve.title": "Resolve Sync Conflict",
+  "dialog.resolve.description": "Choose which scope to resolve. Keep local, then click Sync Now to upload. Use remote overwrites local (with a backup); restart Winc to apply.",
+  "dialog.resolve.syncTitle": "Sync now",
+  "dialog.resolve.syncLabel": "Sync Now",
+  "dialog.resolve.syncDescription": "Close this dialog and run sync immediately.",
+  "dialog.resolve.keepLocal": "Keep Local",
+  "dialog.resolve.useRemote": "Use Remote",
+  "input.resolveScope": "Conflict scope",
+  "input.resolveScope.settings": "Settings",
+  "input.resolveScope.plugins": "Plugins"
 }

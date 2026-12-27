@@ -1,6 +1,6 @@
 {
   "plugin.name": "WebDAV 同步",
-  "plugin.description": "使用系统自带工具把 Winc 设置和已安装插件备份到 WebDAV，并从可信快照恢复；冲突时自动弹出选择窗口。",
+  "plugin.description": "使用系统自带工具把 Winc 设置和已安装插件备份到 WebDAV，并在需要时通过弹窗处理冲突。",
   "requires.curl": "同步脚本需要系统自带的 curl 访问 WebDAV（Windows 10 1803+、macOS 和 Linux 均已内置）。",
   "setting.url": "WebDAV 文件夹地址",
   "setting.url.description": "填写已存在的 HTTPS WebDAV 父目录；上传时会在其下创建 Winc 文件夹。",
@@ -8,5 +8,18 @@
   "setting.password": "WebDAV 密码",
   "setting.syncSettings": "同步设置",
   "setting.syncPlugins": "同步插件",
-  "command.sync": "立即同步"
+  "command.sync": "立即同步",
+  "command.useRemote": "采用远端（重启 Winc 生效）",
+  "command.useRemote.confirm": "确定用远端快照覆盖本地对应内容吗？覆盖前会自动备份，完成后需重启 Winc 生效。",
+  "command.keepLocal": "保留本地（下次同步上传）",
+  "dialog.resolve.title": "处理同步冲突",
+  "dialog.resolve.description": "选择要处理的数据范围。保留本地后需再点「立即同步」上传；采用远端会直接覆盖本地并自动备份，重启 Winc 后生效。",
+  "dialog.resolve.syncTitle": "重新同步",
+  "dialog.resolve.syncLabel": "立即同步",
+  "dialog.resolve.syncDescription": "关闭弹窗并立即执行一次同步。",
+  "dialog.resolve.keepLocal": "保留本地",
+  "dialog.resolve.useRemote": "采用远端",
+  "input.resolveScope": "冲突范围",
+  "input.resolveScope.settings": "设置",
+  "input.resolveScope.plugins": "插件"
 }

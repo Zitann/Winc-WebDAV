@@ -1,135 +1,195 @@
 {
   "$schema": "https://winc.si/schema/plugin.schema.json",
-  "manifestVersion": 1,
-  "id": "zitann.webdav",
-  "name": "%plugin.name%",
-  "description": "%plugin.description%",
-  "version": "1.1.0",
-  "winc": ">=0.3.602",
-  "license": "MIT",
-  "platforms": [
-    "windows",
-    "macos",
-    "linux"
-  ],
-  "main": {
-    "command": {
-      "windows": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ${plugin:dir}/scripts/main.ps1",
-      "default": "perl ${plugin:dir}/scripts/main.pl"
-    },
-    "files": [
-      "scripts/sync.ps1",
-      "scripts/sync.pl"
-    ]
-  },
-  "permissions": [
-    {
-      "kind": "process",
-      "command": "powershell"
-    },
-    {
-      "kind": "process",
-      "command": "powershell.exe"
-    },
-    {
-      "kind": "process",
-      "command": "perl"
-    }
-  ],
-  "requires": [
-    {
-      "program": "curl",
-      "url": "https://curl.se/",
-      "message": "%requires.curl%"
-    }
-  ],
   "contributes": {
-    "settings": [
-      {
-        "key": "url",
-        "title": "%setting.url%",
-        "description": "%setting.url.description%",
-        "type": "string",
-        "default": ""
-      },
-      {
-        "key": "username",
-        "title": "%setting.username%",
-        "type": "string",
-        "default": ""
-      },
-      {
-        "key": "password",
-        "title": "%setting.password%",
-        "type": "secret"
-      },
-      {
-        "key": "syncSettings",
-        "title": "%setting.syncSettings%",
-        "type": "boolean",
-        "default": true
-      },
-      {
-        "key": "syncPlugins",
-        "title": "%setting.syncPlugins%",
-        "type": "boolean",
-        "default": true
-      }
-    ],
     "buttons": [
       {
-        "command": "main:zitann.webdav.sync",
-        "where": "statusBar",
+        "command": "zitann.webdav.sync",
         "icon": "winc:sync",
         "title": "%command.sync%",
         "when": {
           "remote": false
-        }
+        },
+        "where": "statusBar"
       }
     ],
-    "keybindings": [
+    "commands": [
       {
-        "key": "ctrl+alt+shift+w",
-        "command": "main:zitann.webdav.sync",
+        "args": {
+          "default": [
+            "${plugin:dir}/scripts/sync.pl",
+            "sync"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${plugin:dir}/scripts/sync.ps1",
+            "-Action",
+            "Sync"
+          ]
+        },
+        "command": {
+          "default": "perl",
+          "windows": "powershell"
+        },
+        "env": {
+          "DAV_SYNC_PASSWORD": "${setting:password}",
+          "DAV_SYNC_PLUGINS": "${setting:syncPlugins}",
+          "DAV_SYNC_SETTINGS": "${setting:syncSettings}",
+          "DAV_SYNC_URL": "${setting:url}",
+          "DAV_SYNC_USER": "${setting:username}"
+        },
+        "id": "sync",
+        "in": "background",
+        "output": {
+          "title": false,
+          "to": "notify"
+        },
+        "shell": false,
+        "title": "%command.sync%",
+        "when": {
+          "remote": false
+        }
+      },
+      {
+        "args": {
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${plugin:dir}/scripts/sync.ps1",
+            "-Action",
+            "Restore",
+            "-Scope",
+            "${input:resolveScope}"
+          ],
+          "default": [
+            "${plugin:dir}/scripts/sync.pl",
+            "restore",
+            "${input:resolveScope}"
+          ]
+        },
+        "command": {
+          "default": "perl",
+          "windows": "powershell"
+        },
+        "env": {
+          "DAV_SYNC_PASSWORD": "${setting:password}",
+          "DAV_SYNC_PLUGINS": "${setting:syncPlugins}",
+          "DAV_SYNC_SETTINGS": "${setting:syncSettings}",
+          "DAV_SYNC_URL": "${setting:url}",
+          "DAV_SYNC_USER": "${setting:username}"
+        },
+        "id": "use-remote",
+        "in": "background",
+        "output": {
+          "to": "notify",
+          "title": false
+        },
+        "shell": false,
+        "title": "%command.useRemote%",
+        "when": {
+          "remote": false
+        },
+        "confirm": "%command.useRemote.confirm%"
+      },
+      {
+        "args": {
+          "default": [
+            "${plugin:dir}/scripts/sync.pl",
+            "keep",
+            "${input:resolveScope}"
+          ],
+          "windows": [
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${plugin:dir}/scripts/sync.ps1",
+            "-Action",
+            "KeepLocal",
+            "-Scope",
+            "${input:resolveScope}"
+          ]
+        },
+        "command": {
+          "default": "perl",
+          "windows": "powershell"
+        },
+        "env": {
+          "DAV_SYNC_PASSWORD": "${setting:password}",
+          "DAV_SYNC_PLUGINS": "${setting:syncPlugins}",
+          "DAV_SYNC_SETTINGS": "${setting:syncSettings}",
+          "DAV_SYNC_URL": "${setting:url}",
+          "DAV_SYNC_USER": "${setting:username}"
+        },
+        "id": "keep-local",
+        "in": "background",
+        "output": {
+          "title": false,
+          "to": "notify"
+        },
+        "shell": false,
+        "title": "%command.keepLocal%",
         "when": {
           "remote": false
         }
       }
     ],
-    "commands": [
+    "dialogs": [
       {
-        "id": "sync",
-        "title": "%command.sync%",
-        "command": {
-          "windows": "powershell",
-          "default": "perl"
-        },
-        "args": {
-          "windows": [
-            "-NoProfile",
-            "-ExecutionPolicy",
-            "Bypass",
-            "-File",
-            "${plugin:dir}/scripts/sync.ps1"
-          ],
-          "default": [
-            "${plugin:dir}/scripts/sync.pl"
+        "description": "%dialog.resolve.description%",
+        "fields": [
+          "resolveScope",
+          {
+            "command": "zitann.webdav.sync",
+            "description": "%dialog.resolve.syncDescription%",
+            "label": "%dialog.resolve.syncLabel%",
+            "title": "%dialog.resolve.syncTitle%"
+          }
+        ],
+        "footer": {
+          "left": {
+            "command": "zitann.webdav.keep-local",
+            "title": "%dialog.resolve.keepLocal%"
+          },
+          "right": [
+            {
+              "command": "zitann.webdav.use-remote",
+              "title": "%dialog.resolve.useRemote%"
+            }
           ]
         },
-        "cwd": "${plugin:dir}",
-        "env": {
-          "DAV_SYNC_URL": "${setting:url}",
-          "DAV_SYNC_USER": "${setting:username}",
-          "DAV_SYNC_PASSWORD": "${setting:password}",
-          "DAV_SYNC_SETTINGS": "${setting:syncSettings}",
-          "DAV_SYNC_PLUGINS": "${setting:syncPlugins}"
-        },
-        "in": "background",
-        "shell": false,
-        "output": {
-          "to": "notify",
-          "title": false
-        },
+        "id": "resolve",
+        "title": "%dialog.resolve.title%"
+      }
+    ],
+    "inputs": [
+      {
+        "default": "settings",
+        "key": "resolveScope",
+        "optionLabels": [
+          "%input.resolveScope.settings%",
+          "%input.resolveScope.plugins%"
+        ],
+        "options": [
+          "settings",
+          "plugins"
+        ],
+        "remember": false,
+        "title": "%input.resolveScope%",
+        "type": "choice"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "zitann.webdav.sync",
+        "key": "ctrl+alt+shift+w",
         "when": {
           "remote": false
         }
@@ -137,12 +197,85 @@
     ],
     "menus": [
       {
-        "command": "zitann.webdav.sync",
-        "title": "%command.sync%",
+        "command": "dialog:zitann.webdav.resolve",
+        "title": "%dialog.resolve.title%",
         "where": [
           "project"
         ]
       }
+    ],
+    "settings": [
+      {
+        "default": "",
+        "description": "%setting.url.description%",
+        "key": "url",
+        "title": "%setting.url%",
+        "type": "string"
+      },
+      {
+        "default": "",
+        "key": "username",
+        "title": "%setting.username%",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "title": "%setting.password%",
+        "type": "secret"
+      },
+      {
+        "default": true,
+        "key": "syncSettings",
+        "title": "%setting.syncSettings%",
+        "type": "boolean"
+      },
+      {
+        "default": true,
+        "key": "syncPlugins",
+        "title": "%setting.syncPlugins%",
+        "type": "boolean"
+      }
     ]
-  }
+  },
+  "description": "%plugin.description%",
+  "id": "zitann.webdav",
+  "license": "MIT",
+  "manifestVersion": 1,
+  "name": "%plugin.name%",
+  "permissions": [
+    {
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${plugin:dir}/scripts/sync.ps1"
+      ],
+      "command": "powershell",
+      "kind": "process"
+    },
+    {
+      "args": [
+        "${plugin:dir}/scripts/sync.pl"
+      ],
+      "command": "perl",
+      "kind": "process"
+    }
+  ],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "requires": [
+    {
+      "message": "%requires.curl%",
+      "program": "curl",
+      "url": "https://curl.se/"
+    }
+  ],
+  "type": "declarative",
+  "version": "1.1.0",
+  "winc": ">=0.3.978"
 }
