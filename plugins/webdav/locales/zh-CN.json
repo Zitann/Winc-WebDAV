@@ -1,6 +1,7 @@
 {
   "plugin.name": "WebDAV 同步",
-  "plugin.description": "将 Winc 设置和已安装插件备份到 WebDAV，并从可信快照恢复。",
+  "plugin.description": "使用系统自带工具把 Winc 设置和已安装插件备份到 WebDAV，并从可信快照恢复；冲突时自动弹出选择窗口。",
+  "requires.curl": "同步脚本需要系统自带的 curl 访问 WebDAV（Windows 10 1803+、macOS 和 Linux 均已内置）。",
   "setting.url": "WebDAV 文件夹地址",
   "setting.url.description": "填写已存在的 HTTPS WebDAV 父目录；上传时会在其下创建 Winc 文件夹。",
   "setting.username": "WebDAV 用户名",

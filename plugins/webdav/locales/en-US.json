@@ -1,6 +1,7 @@
 {
   "plugin.name": "WebDAV Sync",
-  "plugin.description": "Back up Winc settings and installed plugins to WebDAV, and restore trusted snapshots.",
+  "plugin.description": "Back up Winc settings and installed plugins to WebDAV using built-in system tools, with an automatic conflict picker.",
+  "requires.curl": "The sync script uses the system's curl to reach WebDAV (built into Windows 10 1803+, macOS and Linux).",
   "setting.url": "WebDAV folder URL",
   "setting.url.description": "Use an existing HTTPS WebDAV parent folder. Upload creates a Winc subfolder in it.",
   "setting.username": "WebDAV username",
